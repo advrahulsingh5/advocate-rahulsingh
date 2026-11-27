@@ -1,211 +1,590 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b192c">
-<title>The Indian Advocates | Complete Legal Ecosystem</title>
+<title>The Indian Advocates | Legal Updates & Research</title>
 <style>
-:root{--navy:#0b192c;--blue:#1e3e62;--pink:#d81b60;--gold:#d4af37;--bg:#f4f6f9;--white:#fff;--text:#243247;--muted:#68778b}
+:root{
+  --navy:#0b192c;
+  --navy-2:#132944;
+  --blue:#1e3e62;
+  --pink:#d81b60;
+  --pink-dark:#b81450;
+  --gold:#d4af37;
+  --bg:#f3f6fa;
+  --white:#ffffff;
+  --text:#1f2d3d;
+  --muted:#5c6b7d;
+  --border:#e2e8f0
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:bold}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
-button,.btn{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
-.primary{background:var(--pink);color:white}.secondary{background:var(--blue);color:white}
-.hero{padding:65px 7%;text-align:center;color:white;background:linear-gradient(135deg,#0b192c,#1e3e62)}
-.hero h1{font-size:clamp(30px,5vw,48px);margin:15px 0}.hero p{max-width:720px;margin:0 auto 22px;color:#e5eaf2}
-.tag{display:inline-block;background:#ffffff18;padding:7px 14px;border-radius:30px;font-size:12px}
-.container{max-width:1100px;margin:auto;padding:35px 18px}.section-title{text-align:center;margin-bottom:25px}
-.section-title h2{color:var(--navy);font-size:27px}.section-title p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #10243a0d;border:1px solid #e8edf3}
-.card h3{color:var(--navy);margin-bottom:8px}.card p{color:var(--muted);font-size:14px;margin-bottom:14px}
-.icon{font-size:30px;margin-bottom:10px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d7deea;border-radius:8px;font:inherit;background:white}
-label{font-size:14px;font-weight:bold}.tool-result{background:#f1f5fa;padding:12px;border-radius:8px;margin-top:12px;display:none;white-space:pre-wrap}
-.notice{background:#fff7df;border-left:4px solid var(--gold);padding:14px;margin:15px 0;border-radius:6px;font-size:13px}
-footer{background:var(--navy);color:white;text-align:center;padding:30px 15px;margin-top:30px}
-footer p{font-size:13px;color:#cbd5e1}.chat-log{height:260px;overflow-y:auto;background:#f1f5fa;padding:14px;border-radius:9px;margin-bottom:15px}
-.chat-message{padding:9px 11px;background:white;border-radius:8px;margin:8px 0;white-space:pre-wrap}
-.chat-message.user{background:#e4edf8}.chat-message.assistant{border-left:3px solid var(--pink)}
-@media(max-width:700px){header{align-items:flex-start}nav{width:100%;gap:12px}nav a{font-size:12px}.hero{padding:48px 18px}}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(11,25,44,0.97);
+  backdrop-filter:blur(8px);
+  color:var(--white);
+  padding:12px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid rgba(255,255,255,0.08)
+}
+.brand{
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:0.2px;
+  white-space:nowrap
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  justify-content:flex-end
+}
+nav{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  align-items:center
+}
+nav a{
+  color:#e6edf5;
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:500;
+  padding:4px 2px;
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s
+}
+nav a:hover{
+  color:var(--gold);
+  border-bottom-color:var(--gold)
+}
+button,.btn{
+  border:0;
+  border-radius:9px;
+  padding:11px 18px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-decoration:none;
+  transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease
+}
+button:active,.btn:active{transform:scale(0.98)}
+.lang-btn{
+  padding:8px 13px;
+  font-size:12.5px;
+  border-radius:8px;
+  background:var(--pink);
+  color:var(--white);
+  white-space:nowrap
+}
+.lang-btn:hover{background:var(--pink-dark)}
+.primary{
+  background:var(--pink);
+  color:var(--white);
+  box-shadow:0 6px 16px rgba(216,27,96,0.25)
+}
+.primary:hover{background:var(--pink-dark)}
+.secondary{
+  background:rgba(255,255,255,0.12);
+  color:var(--white);
+  border:1px solid rgba(255,255,255,0.24)
+}
+.secondary:hover{background:rgba(255,255,255,0.2)}
+.card .secondary{
+  background:var(--blue);
+  color:var(--white);
+  border:0
+}
+.hero{
+  padding:68px 6% 64px;
+  text-align:center;
+  color:var(--white);
+  background:radial-gradient(circle at top,#244973 0%,var(--navy) 68%)
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.18;
+  margin:16px auto 14px;
+  max-width:780px;
+  font-weight:800
+}
+.hero p{
+  max-width:700px;
+  margin:0 auto 26px;
+  color:#dce6f2;
+  font-size:16px
+}
+.hero-actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap
+}
+.tag{
+  display:inline-block;
+  background:rgba(212,175,55,0.16);
+  color:#f7e39c;
+  border:1px solid rgba(212,175,55,0.35);
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.6px
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:42px 18px
+}
+.section-title{
+  text-align:center;
+  margin-bottom:28px
+}
+.section-title h2{
+  color:var(--navy);
+  font-size:clamp(24px,3.2vw,30px);
+  font-weight:800;
+  margin-bottom:6px
+}
+.section-title h2::after{
+  content:"";
+  display:block;
+  width:52px;
+  height:3px;
+  background:var(--pink);
+  margin:10px auto 0;
+  border-radius:3px
+}
+.section-title p{
+  color:var(--muted);
+  font-size:14.5px
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(265px,1fr));
+  gap:20px
+}
+.card{
+  background:var(--white);
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(11,25,44,0.06);
+  border:1px solid var(--border)
+}
+.card h3{
+  color:var(--navy);
+  font-size:18px;
+  margin-bottom:8px
+}
+.card p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:14px
+}
+.card ul{
+  padding-left:18px;
+  font-size:14px;
+  color:var(--text)
+}
+.card li{margin-bottom:7px}
+input,select,textarea{
+  width:100%;
+  padding:12px 14px;
+  margin:7px 0 14px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  font:inherit;
+  font-size:14.5px;
+  background:#fcfdfe;
+  color:var(--text)
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(30,62,98,0.12)
+}
+label{
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--navy)
+}
+.tool-result{
+  background:#f1f5f9;
+  border:1px solid #dbe4ee;
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+  display:none;
+  white-space:pre-wrap;
+  font-size:14px
+}
+.notice{
+  background:#fff9e6;
+  border-left:4px solid var(--gold);
+  padding:14px 16px;
+  margin:16px 0 4px;
+  border-radius:8px;
+  font-size:13px;
+  color:#4a3b08
+}
+.meta-pill{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--blue);
+  background:#eef4fb;
+  padding:4px 10px;
+  border-radius:999px;
+  margin-bottom:10px
+}
+footer{
+  background:var(--navy);
+  color:var(--white);
+  text-align:center;
+  padding:34px 18px;
+  margin-top:36px;
+  border-top:3px solid var(--gold)
+}
+footer h3{margin-bottom:6px;font-size:18px}
+footer p{font-size:13px;color:#cbd5e1;margin-top:4px}
+@media(max-width:768px){
+  header{padding:11px 4%}
+  .brand{font-size:16.5px}
+  .header-right{width:100%;gap:10px;justify-content:space-between}
+  nav{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:none;
+    gap:12px;
+    padding-bottom:2px;
+    max-width:calc(100% - 92px)
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-size:12.5px;white-space:nowrap}
+  .hero{padding:48px 16px}
+  .hero p{font-size:14.5px}
+  .container{padding:32px 15px}
+  .card{padding:18px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">⚖ The Indian Advocates</div>
-  <nav>
-    <a href="#home">Home</a><a href="#services">Services</a><a href="#research">Legal Research</a>
-    <a href="#ai-assistant">AI Assistant</a><a href="#advocates">Advocates</a><a href="#register">Register</a>
-  </nav>
-  <button class="primary" onclick="toggleLanguage()">हिंदी / EN</button>
+  <div class="header-right">
+    <nav aria-label="Primary Navigation">
+      <a href="#home" id="navHome">Home</a>
+      <a href="#blog" id="navBlog">Daily Blog</a>
+      <a href="#checklist" id="navDocs">Documents</a>
+      <a href="#calculator" id="navIpc">IPC to BNS</a>
+      <a href="#research" id="navResearch">Research</a>
+      <a href="#register" id="navRegister">Enquiry</a>
+    </nav>
+    <button class="lang-btn" type="button" onclick="toggleLanguage()">हिंदी / EN</button>
+  </div>
 </header>
 
 <section class="hero" id="home">
-  <span class="tag">LEGAL TECHNOLOGY PLATFORM</span>
+  <span class="tag" id="heroTag">ADVOCATE RAHUL SINGH • LEGAL UPDATES & RESEARCH</span>
   <h1 id="heroTitle">Your Legal Journey, Simplified.</h1>
-  <p id="heroText">Connect with advocates, explore legal resources, manage enquiries and access useful legal tools from one platform.</p>
-  <a class="btn primary" href="#register">Get Started</a>
-  <a class="btn secondary" href="#services">Explore Services</a>
-</section>
-
-<section class="container" id="services">
-  <div class="section-title"><h2>Our Legal Services</h2><p>One platform for your legal needs</p></div>
-  <div class="grid">
-    <div class="card"><div class="icon">👨‍⚖️</div><h3>Advocate Portal</h3><p>Advocate registration and profile management.</p><a href="#advocates">Explore Advocates →</a></div>
-    <div class="card"><div class="icon">📚</div><h3>Legal Judgments & Bare Acts</h3><p>Access legal research resources and official sources.</p><a href="#research">Explore Research →</a></div>
-    <div class="card"><div class="icon">✍️</div><h3>AI Drafting Studio</h3><p>Prepare draft outlines for legal documents.</p><a href="#drafting">Open Drafting Studio →</a></div>
-    <div class="card"><div class="icon">📅</div><h3>Case Diary</h3><p>Plan case dates and maintain reminders.</p><a href="#diary">Open Case Diary →</a></div>
-    <div class="card"><div class="icon">🎓</div><h3>Law Academy</h3><p>Learning resources for legal education.</p></div>
-    <div class="card"><div class="icon">🔐</div><h3>Document Vault</h3><p>Secure document storage will be enabled through the backend.</p></div>
+  <p id="heroText">Daily legal blog updates, document checklists, IPC-to-BNS reference, official court research links, and direct enquiries in one clean place.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="tel:+919812050314" id="heroBtnPrimary">📞 Call Now</a>
+    <a class="btn secondary" href="#register" id="heroBtnSecondary">Send Enquiry</a>
   </div>
 </section>
 
+<section class="container" id="blog">
+  <div class="section-title">
+    <h2 id="blogHeading">Daily Legal Blog</h2>
+    <p id="blogSub">रोज़ाना कानूनी अपडेट्स, नोट्स और संक्षिप्त विश्लेषण</p>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;padding:16px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <label for="blogFilter" id="filterLabel" style="margin:0">Category:</label>
+    <select id="blogFilter" style="max-width:260px;margin:0" onchange="renderBlogs()">
+      <option value="ALL">All Posts</option>
+      <option value="High Court & Writ">High Court & Writ</option>
+      <option value="BNS & Criminal">BNS & Criminal</option>
+      <option value="Civil & Property">Civil & Property</option>
+      <option value="Service Matters">Service Matters</option>
+    </select>
+  </div>
+
+  <div class="grid" id="blogGrid"></div>
+
+  <div class="card" id="blogReader" style="display:none;margin-top:22px">
+    <button class="secondary" type="button" onclick="closeBlog()" style="margin-bottom:14px">← Back to Posts</button>
+    <div id="blogReaderContent"></div>
+  </div>
+</section>
+
+<section class="container" id="checklist">
+  <div class="section-title">
+    <h2 id="docHeading">Document Checklist</h2>
+    <p id="docSub">परामर्श या केस से जुड़ी प्राथमिक जानकारी के लिए सामान्य दस्तावेज़ सूची</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Civil, Property & Will Matters</h3>
+      <ul>
+        <li>पहचान प्रमाण (Aadhaar / PAN / Voter ID)</li>
+        <li>संबंधित रजिस्टर्ड दस्तावेज़, वसीयत या सेल डीड की प्रति</li>
+        <li>जमाबंदी / म्यूटेशन / राजस्व रिकॉर्ड (यदि लागू हो)</li>
+        <li>पहले भेजे गए नोटिस या कोर्ट आदेश (यदि कोई हों)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>High Court Writ & Service Matters</h3>
+      <ul>
+        <li>पहचान प्रमाण व संपर्क विवरण</li>
+        <li>नियुक्ति पत्र, ट्रांसफ़र/सस्पेंशन या विभागीय आदेश की प्रति</li>
+        <li>संबंधित अभ्यावेदन (Representation) व डाक/ईमेल रसीद</li>
+        <li>पहले दायर किसी याचिका या आदेश की प्रति (यदि हो)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Criminal / BNS & Bail Matters</h3>
+      <ul>
+        <li>आवेदक व संबंधित व्यक्ति का पहचान विवरण</li>
+        <li>FIR / शिकायत / समन या कोर्ट आदेश की प्रति (यदि उपलब्ध हो)</li>
+        <li>घटनाक्रम की संक्षिप्त तिथि-वार जानकारी</li>
+        <li>अन्य संबंधित रिकॉर्ड या जमानत से जुड़े विवरण</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice">यह केवल सामान्य तैयारी के लिए सूची है। मामले के अनुसार अतिरिक्त दस्तावेज़ों की आवश्यकता हो सकती है।</div>
+</section>
+
 <section class="container" id="calculator">
-  <div class="section-title"><h2>IPC to BNS Reference Tool</h2><p>Illustrative section references – verify the applicable law.</p></div>
+  <div class="section-title">
+    <h2 id="ipcHeading">IPC to BNS Reference Tool</h2>
+    <p id="ipcSub">Illustrative section references – verify the applicable law.</p>
+  </div>
   <div class="card">
     <label for="ipc">Select an IPC section</label>
-    <select id="ipc"><option value="">Choose section</option><option value="420">IPC 420</option><option value="302">IPC 302</option><option value="307">IPC 307</option><option value="498A">IPC 498A</option></select>
-    <button class="primary" onclick="convertIPC()">Find Reference</button><div class="tool-result" id="ipcResult"></div>
+    <select id="ipc">
+      <option value="">Choose section</option>
+      <option value="420">IPC 420</option>
+      <option value="302">IPC 302</option>
+      <option value="307">IPC 307</option>
+      <option value="498A">IPC 498A</option>
+    </select>
+    <button class="primary" type="button" onclick="convertIPC()">Find Reference</button>
+    <div class="tool-result" id="ipcResult"></div>
     <div class="notice">This is not a complete or authoritative conversion table. Offence definitions and applicability must be checked against the Bharatiya Nyaya Sanhita, 2023 and official legal sources.</div>
   </div>
 </section>
 
-<section class="container" id="courtfee">
-  <div class="section-title"><h2>Court Fee Information</h2><p>Enter your claim value to begin checking applicable fees.</p></div>
-  <div class="card"><label for="claim">Claim value (₹)</label><input type="number" id="claim" min="0" placeholder="Enter claim value"><button class="primary" onclick="courtFee()">Check</button><div class="tool-result" id="feeResult"></div>
-    <div class="notice">Court fees depend on the state, court, nature of relief and applicable legislation. Confirm the amount with the relevant court registry or advocate.</div>
-  </div>
-</section>
-
 <section class="container" id="research">
-  <div class="section-title"><h2>Legal Research</h2><p>Search official legal resources</p></div>
-  <div class="card"><label for="legalQuery">Search legal topic or case citation</label><input id="legalQuery" placeholder="Example: Article 21 or case citation"><button class="primary" onclick="legalSearch()">Search Resources</button><div class="tool-result" id="searchResult"></div>
-    <p style="margin-top:12px">Official resources: <a href="https://www.sci.gov.in/" target="_blank" rel="noopener">Supreme Court of India</a> | <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener">India Code</a> | <a href="https://ecourts.gov.in/" target="_blank" rel="noopener">eCourts</a></p>
+  <div class="section-title">
+    <h2 id="resHeading">Legal Research</h2>
+    <p id="resSub">Access official legal resources</p>
   </div>
-</section>
-
-<!-- AI LEGAL ASSISTANT: interface is ready; real answers require the backend endpoint -->
-<section class="container" id="ai-assistant">
-  <div class="section-title"><h2>⚖ AI Legal Assistant</h2><p>Ask general legal questions in Hindi or English</p></div>
-  <div class="card" style="max-width:760px;margin:auto">
-    <div id="aiChat" class="chat-log" aria-live="polite">
-      <div class="chat-message assistant"><b>Assistant:</b> नमस्ते! आप सामान्य कानूनी जानकारी से जुड़ा सवाल हिंदी या English में पूछ सकते हैं।</div>
-    </div>
-    <form id="aiQuestionForm">
-      <label for="aiQuestion">Your legal question</label>
-      <textarea id="aiQuestion" rows="3" maxlength="3000" required placeholder="अपना सवाल यहाँ लिखें..."></textarea>
-      <button class="primary" id="aiSendButton" type="submit" style="width:100%">Ask AI Assistant</button>
-    </form>
-    <div class="notice">AI की जानकारी सामान्य शैक्षिक सहायता है, कानूनी सलाह नहीं। जवाब की पुष्टि आधिकारिक कानून और योग्य अधिवक्ता से करें। गोपनीय जानकारी, पहचान संख्या या संवेदनशील केस दस्तावेज यहाँ न डालें।</div>
+  <div class="card">
+    <label for="legalQuery">Search legal topic or case citation</label>
+    <input id="legalQuery" placeholder="Example: Article 21 or case citation">
+    <button class="primary" type="button" onclick="legalSearch()">Search Resources</button>
+    <div class="tool-result" id="searchResult"></div>
+    <p style="margin-top:14px;margin-bottom:0">
+      Official resources:
+      <a href="https://www.sci.gov.in/" target="_blank" rel="noopener">Supreme Court of India</a> |
+      <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener">India Code</a> |
+      <a href="https://ecourts.gov.in/" target="_blank" rel="noopener">eCourts</a>
+    </p>
   </div>
-</section>
-
-<section class="container" id="drafting">
-  <div class="section-title"><h2>AI Drafting Studio</h2><p>Create a basic draft outline for review by an advocate.</p></div>
-  <div class="card"><label for="docType">Document type</label><select id="docType"><option>Legal Notice</option><option>Representation</option><option>Affidavit Outline</option><option>Application Outline</option></select>
-    <label for="facts">Brief facts</label><textarea id="facts" rows="5" placeholder="Enter relevant facts..."></textarea><button class="primary" onclick="makeDraft()">Prepare Draft Outline</button><div class="tool-result" id="draftResult"></div>
-  </div>
-</section>
-
-<section class="container" id="diary">
-  <div class="section-title"><h2>Case Diary</h2><p>Basic local reminder planner (not cloud-synced).</p></div>
-  <div class="card"><label for="caseTitle">Case title</label><input id="caseTitle" placeholder="Enter case title"><label for="caseDate">Next date</label><input id="caseDate" type="date"><button class="primary" onclick="addCase()">Add Reminder</button><div id="caseList" style="margin-top:15px"></div></div>
-</section>
-
-<section class="container" id="advocates">
-  <div class="section-title"><h2>Advocate Directory</h2><p>Only verified and consented advocate profiles should be published.</p></div>
-  <div class="card"><h3>Advocate listings are being prepared</h3><p>No sample names, ratings or unverified profiles are displayed.</p><a href="#register">Register interest →</a></div>
 </section>
 
 <section class="container" id="register">
-  <div class="section-title"><h2>Registration & Enquiry</h2><p>Submit your interest for platform access.</p></div>
+  <div class="section-title">
+    <h2 id="regHeading">Enquiry & Direct Call</h2>
+    <p id="regSub">Call directly or send your enquiry via WhatsApp.</p>
+  </div>
   <div class="card">
+    <div style="margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a class="btn secondary" href="tel:+919812050314">📞 Direct Call: +91 98120 50314</a>
+    </div>
     <form id="registrationForm">
-      <label for="fullName">Full name</label><input id="fullName" required maxlength="100" placeholder="Your full name">
-      <label for="phone">Mobile number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
-      <label for="role">Register as</label><select id="role"><option>Client</option><option>Advocate</option><option>Law Student</option></select>
-      <label for="inquiry">Brief enquiry (do not include confidential details)</label><textarea id="inquiry" rows="3" maxlength="1000" placeholder="How can we help?"></textarea>
+      <label for="fullName">Full name</label>
+      <input id="fullName" required maxlength="100" placeholder="Your full name">
+      <label for="phone">Mobile number</label>
+      <input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+      <label for="role">Category</label>
+      <select id="role">
+        <option>Client</option>
+        <option>Law Student</option>
+      </select>
+      <label for="inquiry">Brief enquiry (do not include confidential details)</label>
+      <textarea id="inquiry" rows="3" maxlength="1000" placeholder="How can we help?"></textarea>
       <button class="primary" type="submit">Submit Enquiry on WhatsApp</button>
     </form>
     <div class="notice">Submitting opens WhatsApp with the details you entered. You must review and press Send in WhatsApp. Avoid sending confidential case facts or documents without appropriate safeguards and consent.</div>
-    <div id="formMessage" role="status"></div>
+    <div id="formMessage" role="status" style="margin-top:10px;font-weight:700"></div>
   </div>
 </section>
 
-<footer><h3>The Indian Advocates</h3><p>Legal Technology Platform</p><p>Information on this platform is not a substitute for legal advice.</p><p>© 2026 The Indian Advocates</p></footer>
+<footer>
+  <h3>The Indian Advocates</h3>
+  <p>Legal Information & Daily Blog</p>
+  <p>Information on this platform is not a substitute for legal advice.</p>
+  <p>© 2026 The Indian Advocates</p>
+</footer>
 
 <script>
 let hindi = false;
 function toggleLanguage(){
   hindi = !hindi;
+  document.documentElement.lang = hindi ? "hi" : "en";
+  document.getElementById("navHome").textContent = hindi ? "होम" : "Home";
+  document.getElementById("navBlog").textContent = hindi ? "डेली ब्लॉग" : "Daily Blog";
+  document.getElementById("navDocs").textContent = hindi ? "दस्तावेज़" : "Documents";
+  document.getElementById("navIpc").textContent = hindi ? "IPC से BNS" : "IPC to BNS";
+  document.getElementById("navResearch").textContent = hindi ? "रिसर्च" : "Research";
+  document.getElementById("navRegister").textContent = hindi ? "पूछताछ" : "Enquiry";
   document.getElementById("heroTitle").textContent = hindi ? "आपकी कानूनी यात्रा, अब आसान।" : "Your Legal Journey, Simplified.";
-  document.getElementById("heroText").textContent = hindi ? "वकीलों से जुड़ें, कानूनी संसाधन देखें और अपनी कानूनी जरूरतों को समझें।" : "Connect with advocates, explore legal resources, manage enquiries and access useful legal tools from one platform.";
+  document.getElementById("heroText").textContent = hindi ? "रोज़ाना कानूनी ब्लॉग अपडेट्स, दस्तावेज़ चेकलिस्ट, IPC से BNS संदर्भ, आधिकारिक लिंक और पूछताछ एक ही साफ जगह पर।" : "Daily legal blog updates, document checklists, IPC-to-BNS reference, official court research links, and direct enquiries in one clean place.";
+  document.getElementById("heroBtnPrimary").textContent = hindi ? "📞 सीधे कॉल करें" : "📞 Call Now";
+  document.getElementById("heroBtnSecondary").textContent = hindi ? "पूछताछ भेजें" : "Send Enquiry";
+  document.getElementById("blogHeading").textContent = hindi ? "डेली लीगल ब्लॉग" : "Daily Legal Blog";
+  document.getElementById("docHeading").textContent = hindi ? "दस्तावेज़ चेकलिस्ट" : "Document Checklist";
+  document.getElementById("ipcHeading").textContent = hindi ? "IPC से BNS रेफरेंस टूल" : "IPC to BNS Reference Tool";
+  document.getElementById("resHeading").textContent = hindi ? "लीगल रिसर्च" : "Legal Research";
+  document.getElementById("regHeading").textContent = hindi ? "पूछताछ और सीधी कॉल" : "Enquiry & Direct Call";
 }
+
 function convertIPC(){
-  const section=document.getElementById("ipc").value;
-  const references={"420":"BNS Section 318(4) – Cheating and dishonestly inducing delivery of property","302":"BNS Section 103 – Punishment for murder","307":"BNS Section 109 – Attempt to murder","498A":"BNS Section 85 – Cruelty by husband or relatives"};
-  const result=document.getElementById("ipcResult");result.style.display="block";
-  result.textContent=references[section]||"Select a section. This limited tool does not cover every offence.";
+  const section = document.getElementById("ipc").value;
+  const references = {
+    "420": "BNS Section 318(4) – Cheating and dishonestly inducing delivery of property",
+    "302": "BNS Section 103 – Punishment for murder",
+    "307": "BNS Section 109 – Attempt to murder",
+    "498A": "BNS Section 85 – Cruelty by husband or relatives"
+  };
+  const result = document.getElementById("ipcResult");
+  result.style.display = "block";
+  result.textContent = references[section] || "Select a section. This limited tool does not cover every offence.";
 }
-function courtFee(){
-  const value=Number(document.getElementById("claim").value);const result=document.getElementById("feeResult");result.style.display="block";
-  result.textContent=value>0?"Claim value entered: ₹"+value.toLocaleString("en-IN")+". The applicable court fee must be checked for the relevant jurisdiction and relief.":"Please enter a valid claim value.";
-}
+
 function legalSearch(){
-  const query=document.getElementById("legalQuery").value.trim();const result=document.getElementById("searchResult");result.style.display="block";
-  result.textContent=query?"For this search, consult the official resources linked above. Live legal database search is not yet connected.":"Please enter a search topic or case citation.";
+  const query = document.getElementById("legalQuery").value.trim();
+  const result = document.getElementById("searchResult");
+  result.style.display = "block";
+  result.textContent = query ? "For this search, consult the official resources linked above." : "Please enter a search topic or case citation.";
 }
-function makeDraft(){
-  const type=document.getElementById("docType").value;const facts=document.getElementById("facts").value.trim();const result=document.getElementById("draftResult");result.style.display="block";
-  result.textContent=facts?type+" – Draft preparation outline\n\nFacts provided:\n"+facts+"\n\nThis is only an initial outline. Applicable law, facts, documents and court rules must be checked by a qualified advocate.":"Please enter the relevant facts.";
+
+/* Daily Legal Blog */
+let blogPosts = [
+  {
+    id: "sample-1",
+    title: "रजिस्टर्ड वसीयत (Registered Will) से जुड़े सामान्य कानूनी बिंदु",
+    date: "2026-11-27",
+    category: "Civil & Property",
+    summary: "सिविल वाद, अधिकार क्षेत्र और दस्तावेज़ जांच से संबंधित सामान्य जानकारी।",
+    content: "यह एक शुरुआती डेली ब्लॉग पोस्ट है। अपनी रिपॉजिटरी में posts.json फ़ाइल जोड़कर आप रोज़ाना नए लेख और कानूनी अपडेट्स प्रकाशित कर सकते हैं। यह जानकारी केवल सामान्य शैक्षिक उद्देश्य के लिए है।"
+  }
+];
+
+async function loadBlogs(){
+  try{
+    const res = await fetch("posts.json?t=" + Date.now());
+    if(res.ok){
+      const data = await res.json();
+      if(Array.isArray(data) && data.length > 0) blogPosts = data;
+    }
+  }catch(e){}
+  renderBlogs();
 }
-function addCase(){
-  const title=document.getElementById("caseTitle").value.trim();const date=document.getElementById("caseDate").value;
-  if(!title||!date){alert("Please enter case title and date.");return;}
-  const item=document.createElement("p");item.textContent=title+" — "+date;document.getElementById("caseList").appendChild(item);
-  document.getElementById("caseTitle").value="";document.getElementById("caseDate").value="";
+
+function renderBlogs(){
+  const filter = document.getElementById("blogFilter")?.value || "ALL";
+  const grid = document.getElementById("blogGrid");
+  if(!grid) return;
+  const filtered = filter === "ALL" ? blogPosts : blogPosts.filter(p => p.category === filter);
+  grid.textContent = "";
+  if(filtered.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "card";
+    empty.textContent = "इस श्रेणी में अभी कोई पोस्ट उपलब्ध नहीं है।";
+    grid.appendChild(empty);
+    return;
+  }
+  filtered.forEach(post => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const meta = document.createElement("span");
+    meta.className = "meta-pill";
+    meta.textContent = `${post.date} • ${post.category}`;
+    const h3 = document.createElement("h3");
+    h3.textContent = post.title;
+    const sum = document.createElement("p");
+    sum.textContent = post.summary;
+    const btn = document.createElement("button");
+    btn.className = "primary";
+    btn.type = "button";
+    btn.textContent = "Read More";
+    btn.onclick = () => openBlog(post.id);
+    card.append(meta, h3, sum, btn);
+    grid.appendChild(card);
+  });
 }
+
+function openBlog(id){
+  const post = blogPosts.find(p => p.id === id);
+  const reader = document.getElementById("blogReader");
+  const box = document.getElementById("blogReaderContent");
+  if(!post || !reader || !box) return;
+  box.textContent = "";
+  const meta = document.createElement("span");
+  meta.className = "meta-pill";
+  meta.textContent = `${post.date} • ${post.category}`;
+  const title = document.createElement("h3");
+  title.style.margin = "8px 0 12px";
+  title.textContent = post.title;
+  const body = document.createElement("p");
+  body.style.whiteSpace = "pre-line";
+  body.textContent = post.content;
+  box.append(meta, title, body);
+  reader.style.display = "block";
+  reader.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeBlog(){
+  const reader = document.getElementById("blogReader");
+  if(reader) reader.style.display = "none";
+}
+loadBlogs();
 
 /* WhatsApp enquiry: opens a prefilled message; user must press Send */
-document.getElementById("registrationForm").addEventListener("submit",function(e){
+document.getElementById("registrationForm").addEventListener("submit", function(e){
   e.preventDefault();
-  const name=document.getElementById("fullName").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const role=document.getElementById("role").value;
-  const inquiry=document.getElementById("inquiry").value.trim();
-  const message=`New Enquiry - The Indian Advocates\n\nName: ${name}\nMobile: ${phone}\nRegister as: ${role}\nEnquiry: ${inquiry || "Not provided"}`;
-  const url="https://wa.me/919812050314?text="+encodeURIComponent(message);
-  window.open(url,"_blank","noopener");
-  document.getElementById("formMessage").textContent="WhatsApp opened (if permitted). Please review the message and press Send there.";
-});
-
-/* AI chat frontend. The backend endpoint must be deployed before real AI replies work. */
-document.getElementById("aiQuestionForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  const input=document.getElementById("aiQuestion");
-  const question=input.value.trim();
-  if(!question)return;
-  const chat=document.getElementById("aiChat");
-  const userMessage=document.createElement("div");userMessage.className="chat-message user";
-  userMessage.textContent="You: "+question;chat.appendChild(userMessage);
-  input.value="";
-  const button=document.getElementById("aiSendButton");button.disabled=true;button.textContent="Please wait...";
-  const pending=document.createElement("div");pending.className="chat-message assistant";pending.textContent="Assistant: Connecting to the secure AI service...";chat.appendChild(pending);chat.scrollTop=chat.scrollHeight;
-  try{
-    const response=await fetch("/api/legal-assistant",{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({question})
-    });
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||"AI service is not available yet.");
-    pending.textContent="Assistant: "+(data.answer||"No answer was returned.");
-  }catch(error){
-    pending.textContent="Assistant: AI service abhi connect nahi hai. Backend par secure /api/legal-assistant endpoint deploy hone ke baad yahan jawab aayega. Aapka Advocate Login is change se affect nahi hua.";
-  }finally{
-    button.disabled=false;button.textContent="Ask AI Assistant";chat.scrollTop=chat.scrollHeight;
-  }
+  const name = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const role = document.getElementById("role").value;
+  const inquiry = document.getElementById("inquiry").value.trim();
+  const message = `New Enquiry - The Indian Advocates\n\nName: ${name}\nMobile: ${phone}\nCategory: ${role}\nEnquiry: ${inquiry || "Not provided"}`;
+  const url = "https://wa.me/919812050314?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener");
+  document.getElementById("formMessage").textContent = "WhatsApp opened (if permitted). Please review the message and press Send there.";
 });
 </script>
 </body>
